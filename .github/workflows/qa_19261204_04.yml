@@ -11,9 +11,10 @@ jobs:
       - uses: actions/cache/save@v4
         with:
           path: qa.txt
-          key: qa_19261204_04_cache_${{ github.run_id }}
+          key: qa_19261204_04_cache_${{ github.run_id }}_${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         with:
-          name: qa_19261204_04_art
+          name: qa_19261204_04_art_${{ github.run_attempt }}
           path: qa.txt
           retention-days: 1
+      - run: sleep 75

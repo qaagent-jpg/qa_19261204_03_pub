@@ -1,0 +1,15 @@
+name: qa_19261204_04_wf
+on:
+  push:
+    branches: [qa_19261204_04_wf]
+  workflow_dispatch:
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo qa > qa.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa_19261204_04_art
+          path: qa.txt
+          retention-days: 1

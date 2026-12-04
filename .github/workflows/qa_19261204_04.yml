@@ -8,6 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo qa > qa.txt
+      - uses: actions/cache/save@v4
+        with:
+          path: qa.txt
+          key: qa_19261204_04_cache_${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         with:
           name: qa_19261204_04_art
